@@ -241,6 +241,47 @@
     });
   });
 
+  /* ---------- GA4 conversion tracking (never sends PII) ---------- */
+  function trackEvent(name, params) {
+    if (typeof window.gtag === "function") {
+      try { window.gtag("event", name, params || {}); } catch (err) { /* ignore */ }
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href$=".pdf"], a[download]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    var fileName = href.split("/").pop().split("?")[0] || href;
+    trackEvent("file_download", {
+      file_name: fileName,
+      link_url: a.href || href,
+      page_location: location.href
+    });
+  });
+
+  /* ---------- Checklist landing page audience path buttons ---------- */
+  var pathBtns = document.querySelectorAll("[data-audience-pick]");
+  if (pathBtns.length) {
+    var pathNote = document.querySelector("[data-audience-note]");
+    var emailInput = document.getElementById("cl-email");
+    pathBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        pathBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (pathNote && btn.getAttribute("data-audience-msg")) {
+          pathNote.textContent = btn.getAttribute("data-audience-msg");
+        }
+        if (emailInput) {
+          emailInput.focus();
+          emailInput.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" });
+        }
+      });
+    });
+  }
+
   /* ---------- Forms (Brevo-ready; preview mode until configured) ---------- */
   var CFG = window.AGEWELL_CONFIG || {};
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -249,7 +290,7 @@
     badEmail: "That email address doesn’t look complete. Please check it and try again. Example: name@example.com",
     consent: "Please check the box to say you’d like the Update.",
     interest: "Please choose at least one thing you’re interested in.",
-    okNewsletter: "Check your inbox to confirm your subscription.",
+    okNewsletter: "Thank you! Check your email inbox for a confirmation link from AgeWell Innovations to finish signing up.",
     okInterest: "Thank you! You’re on the interest list. We’ll be in touch about what you checked.",
     server: "Sorry, we couldn’t sign you up just now, and nothing was saved. Please check your internet connection and try again in a few minutes. If it keeps happening, email hello@awinnovations.org.",
     preview: "Preview only: signup isn’t open yet. Nothing was sent or saved, and you are not subscribed. The form will connect to our email service before launch."
@@ -318,7 +359,11 @@
         .then(function (j) {
           // Success copy appears ONLY when Brevo itself reports success.
           if (j && j.success === true) {
-            setStatus(form, "is-ok", kind === "newsletter" ? MSG.okNewsletter : MSG.okInterest);
+            var okMsg = form.getAttribute("data-ok-msg") || (kind === "newsletter" ? MSG.okNewsletter : MSG.okInterest);
+            setStatus(form, "is-ok", okMsg);
+            var formLoc = form.getAttribute("data-form-location") || location.pathname;
+            trackEvent("generate_lead", { method: "brevo_form", form_location: formLoc });
+            trackEvent("sign_up", { method: "brevo_form", form_location: formLoc });
             form.reset();
           } else {
             setStatus(form, "is-err", MSG.server);
