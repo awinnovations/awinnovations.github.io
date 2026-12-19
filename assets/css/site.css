@@ -22,6 +22,8 @@ img,svg{max-width:100%;height:auto}
 h1,h2,h3,h4{font-family:var(--font-head);font-weight:650;line-height:1.15;margin:0 0 .5em;font-variation-settings:"SOFT" 30,"WONK" 0;letter-spacing:-.01em}
 h1{font-size:clamp(2.6rem,6vw,4.4rem);font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 0}
 h2{font-size:clamp(2rem,4vw,2.9rem);font-variation-settings:"opsz" 96,"SOFT" 30,"WONK" 0}
+/* Page titles promoted from h2 to h1 for heading order; keeps the h2 look */
+h1.page-title{font-size:clamp(2rem,4vw,2.9rem);font-variation-settings:"opsz" 96,"SOFT" 30,"WONK" 0}
 h3{font-size:clamp(1.4rem,2.4vw,1.75rem)}
 h4{font-size:1.2rem}
 p{margin:0 0 1em}
@@ -605,3 +607,15 @@ main,.site-footer{position:relative;z-index:1}
 .motion-ok .links-list .reveal:nth-child(2){transition-delay:50ms}.motion-ok .links-list .reveal:nth-child(3){transition-delay:100ms}
 .motion-ok .links-list .reveal:nth-child(4){transition-delay:150ms}.motion-ok .links-list .reveal:nth-child(5){transition-delay:200ms}
 .motion-ok .links-list .reveal:nth-child(6){transition-delay:250ms}.motion-ok .links-list .reveal:nth-child(7){transition-delay:300ms}
+
+/* /links: Holiday Tech Tips (Dec 2026 refresh) */
+.links-holiday{margin-top:2.25rem;text-align:left}
+.links-holiday h2{font-size:1.6rem;text-align:center;margin-bottom:.25rem}
+.links-holiday-intro{text-align:center;margin:0 0 1rem}
+.links-tip-card{background:#fff;border:2px solid var(--line);border-left:6px solid var(--copper);border-radius:14px;padding:1rem 1.1rem 1rem 1.25rem;margin-bottom:1rem}
+.links-tip-card h3{font-size:1.25rem;margin-bottom:.5rem}
+.links-tip-card ol{margin:0;padding-left:1.4rem}
+.links-tip-card li{margin:.35rem 0}
+.links-tip-note{margin:.6rem 0 0;font-style:italic}
+.links-source{text-align:center;font-size:.95rem;margin:.25rem 0 1rem}
+.links-holiday .links-btn{width:100%}
