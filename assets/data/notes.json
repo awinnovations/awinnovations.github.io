@@ -1,5 +1,5 @@
 {
- "_about": "AgeWell AI & Safety Notes. Single source for the homepage cards, notes.html and Ask Mae. Publication is manual: a person writes each note, checks it against the official source, sets reviewed, then runs python3 _tools/build-pages.py. Nothing is fetched or posted automatically. founderText keeps the founder-approved wording verbatim; the other fields split that same wording into company statement vs AgeWell guidance.",
+ "_about": "AgeWell Innovations AI & Safety Notes. Single source for the homepage cards, notes.html and Ask Mae. Publication is manual: a person writes each note, checks it against the official source, sets reviewed, then runs python3 _tools/build-pages.py. Nothing is fetched or posted automatically. founderText keeps the founder-approved wording verbatim; the other fields split that same wording into company statement vs AgeWell Innovations guidance.",
  "notes": [
   {
    "id": "ai-unexpected-actions",
@@ -30,7 +30,7 @@
    "limitations": "The findings do not establish how often this happens in everyday consumer use.",
    "guidance": null,
    "teaching": "Mae can prepare the form. Mable presses Submit.",
-   "teachingLabel": "AgeWell teaching angle",
+   "teachingLabel": "AgeWell Innovations teaching angle",
    "source": {
     "publisher": "Anthropic",
     "title": "Investigating unintended model actions in our evaluations and internal use",

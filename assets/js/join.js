@@ -1,4 +1,4 @@
-/* /join newsletter form. Posts to the AgeWell Brevo form (same call Brevo's embed makes:
+/* /join newsletter form. Posts to the AgeWell Innovations Brevo form (same call Brevo's embed makes:
    POST action?isAjax=1, JSON {success}). Without JavaScript the form posts natively. */
 (function () {
   var form = document.querySelector("form[data-join]");
@@ -22,7 +22,7 @@
     fetch(action + "?isAjax=1", { method: "POST", body: new FormData(form), credentials: "omit" })
       .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
       .then(function (j) {
-        if (j && j.success === true) { say("is-ok", "Thanks! Check your email to confirm."); form.reset(); btn.classList.add("is-sent"); btn.textContent = "✓ Sent"; window.setTimeout(function () { btn.classList.remove("is-sent"); btn.textContent = label; }, 4000); }
+        if (j && j.success === true) { say("is-ok", "Thank you! Check your email inbox for a confirmation link from AgeWell Innovations to get your free checklist."); if (typeof window.gtag === "function") { try { var loc = form.getAttribute("data-form-location") || location.pathname; window.gtag("event", "generate_lead", { method: "brevo_form", form_location: loc }); window.gtag("event", "sign_up", { method: "brevo_form", form_location: loc }); } catch (err) {} } form.reset(); btn.classList.add("is-sent"); btn.textContent = "✓ Sent"; window.setTimeout(function () { btn.classList.remove("is-sent"); btn.textContent = label; }, 4000); }
         else say("is-err", "Sorry, that didn't go through. Please try again, or email hello@awinnovations.org.");
       })
       .catch(function () { say("is-err", "Sorry, that didn't go through. Please try again, or email hello@awinnovations.org."); })

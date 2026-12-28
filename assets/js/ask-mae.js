@@ -77,7 +77,7 @@
     box.appendChild(el("p", "mae-person-title", a.title));
     box.appendChild(el("p", null, a.text));
     var link = el("a", "btn btn-secondary mae-person-link", "Email " + a.email);
-    link.href = "mailto:" + a.email + "?subject=" + encodeURIComponent("Question for AgeWell");
+    link.href = "mailto:" + a.email + "?subject=" + encodeURIComponent("Question for AgeWell Innovations");
     box.appendChild(link);
     box.appendChild(el("p", "mae-small", a.emergency));
     box.appendChild(el("p", "mae-small", a.noTranscript));
@@ -92,7 +92,7 @@
     c.appendChild(el("p", null, n.company.summary));
     box.appendChild(c);
     var g = el("div", "mae-src-block mae-guidance");
-    g.appendChild(el("p", "mae-src-label", "AgeWell guidance"));
+    g.appendChild(el("p", "mae-src-label", "AgeWell Innovations guidance"));
     g.appendChild(el("p", null, "Who it affects: " + n.affects));
     g.appendChild(el("p", null, "Practical step: " + n.step));
     if (n.guidance) g.appendChild(el("p", null, n.guidance));
@@ -103,7 +103,7 @@
     s.appendChild(document.createTextNode("Official source: "));
     var a = el("a", null, n.source.title); a.href = n.source.url; a.rel = "noopener";
     s.appendChild(a);
-    s.appendChild(document.createTextNode(". Reviewed by AgeWell: " + n.reviewedLabel + "."));
+    s.appendChild(document.createTextNode(". Reviewed by AgeWell Innovations: " + n.reviewedLabel + "."));
     box.appendChild(s);
     return box;
   }

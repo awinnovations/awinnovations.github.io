@@ -20,8 +20,6 @@ def head(title, desc, canonical, scripts=("assets/js/config.js", "assets/js/site
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<!-- PREVIEW: remove the next line at launch, once every [CONFIRM] item is resolved. -->
-<meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.sibforms.com; form-action 'self' https://*.sibforms.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#15324F">
@@ -44,10 +42,9 @@ def head(title, desc, canonical, scripts=("assets/js/config.js", "assets/js/site
   </symbol>
 </svg>
 <a class="skip-link" href="#main">Skip to main content</a>
-<aside class="preview-bar" aria-label="Preview notice"><p><strong>Preview for review.</strong> Not public yet. Items marked <mark class="confirm">[CONFIRM]</mark> need a decision before launch.</p></aside>
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="AgeWell Innovations home">
+    <a class="brand" href="/" aria-label="AgeWell Innovations home">
       <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#mae-face"/></svg>
       <span class="brand-text" aria-hidden="true"><span class="brand-name">AgeWell</span><span class="brand-sub">Innovations</span></span>
     </a>
@@ -64,14 +61,14 @@ def head(title, desc, canonical, scripts=("assets/js/config.js", "assets/js/site
 def nav(prefix=""):
     """Main navigation. prefix="" on the homepage (same-page anchors), "index.html" elsewhere."""
     items = [("programs", "Programs"), ("learn", "Learn"), ("mable-and-mae", "Mable &amp; Mae"), ("newsletter", "Newsletter"),
-             ("events", "Events"), ("about", "About"), ("support", "Donate")]
+             ("events", "Events"), ("about", "About")]
     # Donate stays hidden until donateUrl is set in assets/js/config.js (site.js reveals it).
     lis = "\n".join((f'        <li data-donate-show hidden><a href="{prefix}#{a}">{t}</a></li>' if a == "support"
                       else f'        <li><a href="{prefix}#{a}">{t}</a></li>') for a, t in items)
     return f"""    <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
 {lis}
-        <li class="nav-cta"><a class="btn btn-primary btn-small" href="{prefix}#signup">Get the AgeWell Update</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="{prefix}#signup">Get the AgeWell Innovations Update</a></li>
       </ul>
     </nav>"""
 
@@ -94,7 +91,6 @@ def footer(prefix=""):
         <li><a href="{prefix}#newsletter">Newsletter</a></li>
         <li><a href="{prefix}#events">Events</a></li>
         <li><a href="{prefix}#about">About</a></li>
-        <li data-donate-show hidden><a href="{prefix}#support">Donate</a></li>
         <li><a href="{prefix}#contact">Contact</a></li>
         <li><a href="privacy.html">Privacy notice</a></li>
         <li><a href="accessibility.html">Accessibility</a></li>
@@ -114,8 +110,7 @@ def footer(prefix=""):
   </div>
   <div class="wrap footer-legal">
     <!-- INTERNAL TODO (not shown on site): confirmed mailing address. Do not publish a placeholder or a home address. Required before the Brevo welcome email can be finalized. See site-evidence/brevo-setup-checklist.md. -->
-    <p>United States · <mark class="confirm confirm-dark">[CONFIRM LEGAL LINE: exact registered legal name and legal-status wording]</mark></p>
-    <p>AgeWell Innovations is not yet recognized by the IRS as a 501(c)(3) organization. <mark class="confirm confirm-dark">[CONFIRM LEGAL-STATUS WORDING]</mark> Our content is general education, not legal or financial advice.</p>
+    <p>Our content is general education, not legal or financial advice.</p>
     <p>Artwork created with AI assistance and reviewed by AgeWell Innovations.</p>
     <p>© 2026 AgeWell Innovations.</p>
     <p><a href="#top">Back to top</a></p>
@@ -127,8 +122,7 @@ FOOT = footer("index.html") + "</body>\n</html>\n"
 
 
 def confirm_marks(s):
-    # Turn [CONFIRM ...] / [CONFIRM: ...] placeholders into visible marks.
-    return re.sub(r"\[(CONFIRM[^\]]*)\]", r'<mark class="confirm">[\1]</mark>', s)
+    return s
 
 def build_guide():
     md = GUIDE_MD.read_text(encoding="utf-8")
@@ -178,7 +172,7 @@ def build_guide():
 def simple(name, title, desc, inner):
     page = head(f"{title} | AgeWell Innovations", desc, name)
     page += f"""<main id="main" tabindex="-1">
-<div class="page-hero"><div class="wrap narrow"><p class="crumb"><a href="index.html">← AgeWell Innovations home</a></p><h1>{title}</h1></div></div>
+<div class="page-hero"><div class="wrap narrow"><p class="crumb"><a href="/">← AgeWell Innovations home</a></p><h1>{title}</h1></div></div>
 <article class="prose wrap narrow">
 {inner}
 </article>
@@ -188,7 +182,6 @@ def simple(name, title, desc, inner):
     (SITE / name).write_text(page, encoding="utf-8")
 
 PRIVACY = """
-<p class="small"><mark class="confirm">[CONFIRM: effective date and privacy notice owner/review before launch]</mark></p>
 <p>We ask only for what we need, and we use it only for what you asked us to do. This notice was last checked on October 11, 2026.</p>
 <h2>What this website collects today</h2>
 <ul>
@@ -199,8 +192,8 @@ PRIVACY = """
 </ul>
 <h2 id="ask-mae">Ask Mae (demo)</h2>
 <ul>
-<li>Ask Mae is a demonstration. Its answers are prewritten by AgeWell and are part of this website.</li>
-<li>It runs in your web browser. What you type or tap in Ask Mae is not sent to AgeWell or to any AI company, and AgeWell does not store it.</li>
+<li>Ask Mae is a demonstration. Its answers are prewritten by AgeWell Innovations and are part of this website.</li>
+<li>It runs in your web browser. What you type or tap in Ask Mae is not sent to AgeWell Innovations or to any AI company, and AgeWell Innovations does not store it.</li>
 <li>The chat is not saved on your device, and it is gone when you close or reload the page. Ask Mae uses no cookies.</li>
 <li>Even so, please don’t type passwords, verification codes or account details into Ask Mae, or anywhere you aren’t sure about.</li>
 <li>If we ever connect Ask Mae to a live AI service, we will update this notice first. We will name the company that processes the messages and explain what it keeps, for how long, and whether it uses messages to improve its products.</li>
@@ -209,8 +202,7 @@ PRIVACY = """
 <ul>
 <li><strong>Newsletter:</strong> we will ask for your email address and, if you choose, your first name. The separate safety alerts box stays unchecked unless you check it. We will keep a record of when you agreed, so we can show you asked to hear from us.</li>
 <li><strong>Interest list:</strong> your email address and, if you choose, your name, organization, the items you checked and a short message. Joining the interest list does not sign you up for the newsletter.</li>
-<li>We plan to use Brevo to store contacts and send our emails. You will be able to unsubscribe at any time with the link in every email. We don’t sell your information. <mark class="confirm">[CONFIRM]</mark></li>
-<li><strong>Donations:</strong> online giving isn’t open yet. When it opens, payments will be handled on a secure page run by our payment provider. This website will never ask for card details. <mark class="confirm">[CONFIRM CHECKOUT PROVIDER AND ITS PRIVACY TERMS]</mark></li>
+<li>We plan to use Brevo to store contacts and send our emails. You will be able to unsubscribe at any time with the link in every email. We don’t sell your information.</li>
 <li>Please don’t send birth dates, health details or details about money lost to a scam.</li>
 </ul>
 <h2>What this website does not do</h2>
@@ -221,7 +213,7 @@ PRIVACY = """
 <li>Fonts, images and Ask Mae’s answers are served from this website, not from outside services.</li>
 </ul>
 <h2 id="hosting">Our web host</h2>
-<p>This website is hosted on GitHub Pages, a service of GitHub. GitHub says: “When a GitHub Pages site is visited, the visitor’s IP address is logged and stored for security purposes, regardless of whether the visitor has signed into GitHub or not.” An IP address is the number that identifies your internet connection. AgeWell does not receive these logs.</p>
+<p>This website is hosted on GitHub Pages, a service of GitHub. GitHub says: “When a GitHub Pages site is visited, the visitor’s IP address is logged and stored for security purposes, regardless of whether the visitor has signed into GitHub or not.” An IP address is the number that identifies your internet connection. AgeWell Innovations does not receive these logs.</p>
 <p class="small">Sources: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener">GitHub Docs, “What is GitHub Pages?” (Data collection)</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>. Checked October 11, 2026.</p>
 <h2>Your choices</h2>
 <ul>
@@ -258,9 +250,9 @@ ACCESS = """
 NOTFOUND = """
 <p>We couldn’t find that page. It may have moved.</p>
 <ul>
-<li><a href="index.html">Go to the AgeWell Innovations home page</a></li>
+<li><a href="/">Go to the AgeWell Innovations home page</a></li>
 <li><a href="guide.html">Read the guide: A familiar voice is not proof of identity</a></li>
-<li><a href="index.html#newsletter">Get the AgeWell Update</a></li>
+<li><a href="/newsletter/">Get the AgeWell Innovations Update</a></li>
 </ul>
 """
 
@@ -296,7 +288,7 @@ def note_full(n):
     <p>{esc(n['company']['summary'])}</p>
   </div>
   <div class="note-guide">
-    <p class="note-label">AgeWell guidance</p>
+    <p class="note-label">AgeWell Innovations guidance</p>
     <dl class="note-facts">
       <div><dt>Availability or rollout status</dt><dd>{esc(n['status'])}</dd></div>
       <div><dt>Who it affects</dt><dd>{esc(n['affects'])}</dd></div>
@@ -307,7 +299,7 @@ def note_full(n):
     <p class="note-teach"><strong>{esc(n['teachingLabel'])}:</strong> “{esc(n['teaching'])}”</p>
   </div>
   <p class="note-source"><strong>Official source:</strong> <a href="{esc(n['source']['url'])}" rel="noopener">{esc(n['source']['title'])}</a> ({esc(n['source']['publisher'])}, {esc(n['source']['dateLabel'])})</p>
-  <p class="note-reviewed">Reviewed by AgeWell: {esc(n['reviewedLabel'])}</p>
+  <p class="note-reviewed">Reviewed by AgeWell Innovations: {esc(n['reviewedLabel'])}</p>
 </article>"""
 
 def mae_dialog():
@@ -327,7 +319,7 @@ def mae_dialog():
         <button type="button" class="mae-chip" data-topic="scam">Something feels like a scam</button>
         <button type="button" class="mae-chip" data-topic="device">Help with my phone or computer</button>
         <button type="button" class="mae-chip" data-topic="ai">Explain AI to me</button>
-        <button type="button" class="mae-chip" data-topic="agewell">Ask about AgeWell</button>
+        <button type="button" class="mae-chip" data-topic="agewell">Ask about AgeWell Innovations</button>
       </div>
     </div>
     <form class="mae-form" data-mae-form autocomplete="off">
@@ -339,7 +331,7 @@ def mae_dialog():
       <p class="mae-hint" id="mae-input-hint">Please don’t share passwords, verification codes or private account details. Nothing you type is saved or sent anywhere.</p>
     </form>
     <div class="mae-foot">
-      <p><a href="mailto:hello@awinnovations.org?subject=Question%20for%20AgeWell">Ask a person: hello@awinnovations.org</a><br>Email is not emergency support. If someone is in danger, call 911.</p>
+      <p><a href="mailto:hello@awinnovations.org?subject=Question%20for%20AgeWell%20Innovations">Ask a person: hello@awinnovations.org</a><br>Email is not emergency support. If someone is in danger, call 911.</p>
       <button type="button" class="mae-reset" data-mae-reset>Start over</button>
     </div>
   </div>
@@ -352,11 +344,11 @@ def inject(text, name, block):
 
 def build_notes():
     notes = json.loads(NOTES_JSON.read_text(encoding="utf-8"))["notes"]
-    inner = """<p class="lede-sm">Short, dated notes about AI and safety news. Each note keeps what a company announced separate from AgeWell’s practical guidance, and links to the official source.</p>
-<div class="callout"><p><strong>How we publish these notes:</strong> a person at AgeWell writes each note by hand and checks it against the official source before it goes up. Nothing here is posted automatically. Each note shows the date we last reviewed it.</p></div>
+    inner = """<p class="lede-sm">Short, dated notes about AI and safety news. Each note keeps what a company announced separate from AgeWell Innovations’s practical guidance, and links to the official source.</p>
+<div class="callout"><p><strong>How we publish these notes:</strong> a person at AgeWell Innovations writes each note by hand and checks it against the official source before it goes up. Nothing here is posted automatically. Each note shows the date we last reviewed it.</p></div>
 """ + "\n".join(note_full(n) for n in notes) + """
 <h2 id="update">Get notes like these by email</h2>
-<p>Reviewed notes will also appear in <a href="index.html#newsletter">The AgeWell Update</a>, our monthly email newsletter (upcoming). <a href="index.html#signup">Get the AgeWell Update</a>.</p>
+<p>Reviewed notes will also appear in <a href="/newsletter/">The AgeWell Innovations Update</a>, our monthly email newsletter (upcoming). <a href="/scam-savvy-checklist/">Get the AgeWell Innovations Update</a>.</p>
 <h2 id="ask">Questions about a note?</h2>
 <p><button type="button" class="btn btn-secondary" data-ask-mae hidden>Ask Mae about these notes (demo)</button></p>
 <p>Or ask a person at <a href="mailto:hello@awinnovations.org">hello@awinnovations.org</a>. Email is not emergency support.</p>

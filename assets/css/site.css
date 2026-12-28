@@ -620,3 +620,47 @@ main,.site-footer{position:relative;z-index:1}
 .links-source{text-align:center;font-size:.95rem;margin:.25rem 0 1rem}
 .links-holiday .links-btn{width:100%}
 .links-download{text-align:center;margin:0 0 1.25rem;padding:.6rem 1rem;line-height:1.3}
+
+/* ===== Inline Brevo signup & /scam-savvy-checklist/ (Dec 2026) ===== */
+.inline-signup{background:var(--white);border:2px solid var(--navy);border-radius:var(--radius);padding:1.25rem 1.4rem;margin-top:1.25rem;box-shadow:var(--shadow)}
+.inline-signup-head{font-family:var(--font-head);font-size:1.3rem;font-weight:700;margin:0 0 .35rem;color:var(--navy)}
+.inline-signup-sub{font-size:1.05rem;margin:0 0 .9rem;color:var(--navy)}
+.inline-signup-fields{display:grid;grid-template-columns:1.25fr 1fr;gap:.75rem;align-items:end;margin-bottom:.75rem}
+.inline-signup-fields .field{margin:0}
+.inline-signup-fields input[type="email"],.inline-signup-fields input[type="text"]{min-height:3.1rem;font-size:1.1rem;width:100%}
+.inline-signup-btn{width:100%;min-height:3.25rem;font-size:1.125rem}
+.inline-signup .helper{font-size:.98rem;margin:.6rem 0 0}
+.inline-signup-alt{font-size:1rem;margin:.75rem 0 0}
+.hero-short-grid .inline-signup{margin-top:1rem}
+.guide-card .inline-signup{margin-top:1.25rem;text-align:left}
+.guide-card .inline-signup-fields{grid-template-columns:1fr}
+.links-holiday .inline-signup{margin-top:1.25rem;text-align:left}
+.links-holiday .inline-signup-fields{grid-template-columns:1fr}
+@media (max-width:720px){.inline-signup-fields{grid-template-columns:1fr}}
+
+/* Checklist landing page (/scam-savvy-checklist/) */
+.checklist-hero{padding-block:2rem 2.25rem}
+.checklist-top-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2rem;align-items:start}
+.checklist-hero h1{font-size:clamp(2rem,4.4vw,3.1rem);margin-bottom:.4em}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1.25rem 0}
+.path-card{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;text-align:left;padding:1rem 1.1rem;border:2px solid var(--navy);border-radius:var(--radius-sm);background:var(--white);color:var(--navy);font:inherit;cursor:pointer;transition:background var(--t) var(--ease),border-color var(--t) var(--ease),transform var(--t) var(--ease)}
+.path-card:hover{background:#FFF7EE;border-color:var(--copper)}
+.path-card.is-selected{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.path-card.is-selected .path-card-sub{color:var(--ivory)}
+.path-card-title{font-family:var(--font-head);font-weight:700;font-size:1.18rem}
+.path-card-sub{font-size:1rem;color:var(--blue-text)}
+.checklist-form-card{background:var(--white);border:2px solid var(--navy);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-lift)}
+.checklist-form-card h2{font-size:1.55rem;margin:0 0 .4rem}
+.checklist-inside-grid{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:center}
+.checklist-preview{border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow);background:var(--white);overflow:hidden}
+.checklist-preview img{display:block;width:100%;height:auto}
+.checklist-ungated{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin-top:1.5rem}
+.checklist-ungated h2{font-size:1.5rem;margin:0 0 .5rem}
+@media (max-width:900px){
+  .checklist-top-grid,.checklist-inside-grid{grid-template-columns:1fr}
+  .checklist-preview{max-width:300px}
+}
+@media (max-width:560px){
+  .path-grid{grid-template-columns:1fr}
+}
+@media print{.no-print,.inline-signup{display:none!important}}
