@@ -100,7 +100,7 @@ def footer(prefix=""):
       <p class="footer-head">Follow along</p>
       <ul class="footer-links">
         <li><a href="https://x.com/AW_Innovations" rel="noopener">X: @AW_Innovations</a></li>
-        <li><a href="https://www.facebook.com/agewellinnovations" rel="noopener">Facebook: AgeWell Innovations</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61597924152007" rel="noopener">Facebook: AgeWell Innovations</a></li>
         <li><a href="https://www.instagram.com/aw_innovations_/" rel="noopener">Instagram: @aw_innovations_</a></li>
         <li><a href="https://www.youtube.com/@AW_Innovations" rel="noopener">YouTube: @AW_Innovations</a></li>
       </ul>
